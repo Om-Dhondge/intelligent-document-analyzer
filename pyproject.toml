@@ -1,0 +1,34 @@
+[project]
+name = "intelligent-document-analyzer"
+version = "0.1.0"
+description = "Persona-aware intelligent document analyzer"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.flake8]
+max-line-length = 100
+extend-ignore = ["E203", "W503"]
+exclude = [
+    "__pycache__",
+    ".venv",
+    ".env",
+    "cache",
+    "output",
+]
+
+[tool.pytest.ini_options]
+minversion = "7.4"
+addopts = "-q"
+testpaths = ["tests"]
+filterwarnings = [
+  "ignore::DeprecationWarning",
+]
+
